@@ -1,0 +1,7 @@
+services:
+  drawdb:
+    image: drawdb/drawdb:latest
+    container_name: drawdb
+    ports:
+      - "8081:80"
+    restart: unless-stopped
