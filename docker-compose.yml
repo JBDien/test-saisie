@@ -1,0 +1,21 @@
+services:
+  transmission:
+    image: lscr.io/linuxserver/transmission:latest
+    container_name: transmission
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Paris
+      # Authentification de l'interface web
+      - TRANSMISSION_WEB_HOME=/flood-for-transmission/
+      - USER=${TRANSMISSION_USER:-admin}
+      - PASS=${TRANSMISSION_PASS}
+    volumes:
+      - ./config:/config
+      - ./downloads:/downloads
+      - ./watch:/watch
+    ports:
+      - 9091:9091   # Interface web
+      - 51413:51413 # Port BitTorrent (TCP)
+      - 51413:51413/udp # Port BitTorrent (UDP)
+    restart: unless-stopped
