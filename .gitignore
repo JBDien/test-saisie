@@ -1,0 +1,7 @@
+# Ne jamais versionner le fichier .env (contient des mots de passe)
+.env
+
+# Données Transmission
+config/
+downloads/
+watch/
